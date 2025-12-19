@@ -42,3 +42,35 @@ SELECT
 FROM Products
 WHERE LEN(Brand) > 5;
 
+CREATE TABLE Employee 
+(
+Id INT IDENTITY(1,1) PRIMARY KEY,
+FullName NVARCHAR(255) NOT NULL,
+Age INT CHECK(AGE>0) NOT NULL,
+Email NVARCHAR(255) NOT NULL UNIQUE, 
+Salary DECIMAL(10,2) CHECK(Salary BETWEEN 300 AND 2000) NOT NULL);
+
+
+INSERT INTO Employee(FullName,Age,Email,Salary)
+VALUES ('Sayavush Gurbanov',18, 'sayavushgurbanov@gmail.com', 1800),
+('Mammad Mammadov',26, 'mammadov@gmail.com', 1600)
+
+SELECT * FROM Employee;
+UPDATE Employee
+SET Salary = 1300
+WHERE Id = 1;
+DELETE FROM Employee
+WHERE Id = 1;
+INSERT INTO Employee (FullName,Age,Email,Salary)
+VALUES ('Huseyn Qasanov', 22, 'huseyn@gmail.com', 1550)
+
+
+
+
+
+
+
+
+
+
+
